@@ -67,6 +67,96 @@
       padding: 0 16px 40px;
     }
 
+    /* Mode Login Ringkas & Terpusat (Tanpa Top Header) */
+    body.login-mode .top-header {
+      display: none;
+    }
+
+    body.login-mode .container {
+      min-height: calc(100dvh - 32px);
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    #login-page.card {
+      width: 100%;
+      max-width: 460px;
+      padding: 24px 24px 20px;
+      border-radius: 18px;
+      border-bottom-width: 5px;
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--purple-dark);
+      background: var(--purple-soft);
+      border: 1.5px solid var(--purple-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    #login-page h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom-width: 2px;
+    }
+
+    #login-page .note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border-bottom-width: 3px;
+    }
+
+    .login-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+    }
+
+    #login-page .input-group {
+      margin-bottom: 12px;
+    }
+
+    #login-page label.input-label {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    #login-page input[type="text"],
+    #login-page input[type="email"],
+    #login-page select {
+      padding: 10px 12px;
+      font-size: 14.5px;
+      border-radius: 12px;
+      border-bottom-width: 3px;
+    }
+
+    #login-page #start-btn {
+      margin-top: 4px;
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    #login-page .footer-credit {
+      margin-top: 14px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
     .card {
       background: var(--card);
       border: 2px solid var(--border-strong);
@@ -433,21 +523,32 @@
       .passage { max-height: 360px; }
       .master-unlock-panel button { width: 100%; }
     }
+
+    @media (max-width: 520px) {
+      .login-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      #login-page.card {
+        padding: 20px 18px 16px;
+      }
+    }
   </style>
 </head>
 
-<body>
+<body class="login-mode">
   <header class="top-header">
     <h1>TOEFL Test Prediction</h1>
   </header>
 
   <main class="container">
     <section id="login-page" class="card">
-      <h2>Student Login</h2>
+      <div class="login-badge">Sastra Inggris • UNPAK</div>
+      <h2>TOEFL Prediction Login</h2>
 
       <div class="note">
-        Silakan isi identitas dengan benar. Kelas dipilih melalui dropdown.
-        Sistem akan mencatat aktivitas yang berpotensi melanggar integritas ujian.
+        Isi identitas sesuai data akademik. Pilih kelas pada dropdown; aktivitas pelanggaran integritas tercatat otomatis.
       </div>
 
       <div class="input-group">
@@ -455,30 +556,32 @@
         <input type="text" id="nama" placeholder="Contoh: Namaku Bento" autocomplete="name" required>
       </div>
 
-      <div class="input-group">
-        <label class="input-label" for="npm">ID Mahasiswa</label>
-        <input type="text" id="npm" placeholder="Contoh: 0123456789" inputmode="numeric" required>
-      </div>
+      <div class="login-grid-2">
+        <div class="input-group">
+          <label class="input-label" for="npm">ID Mahasiswa</label>
+          <input type="text" id="npm" placeholder="0123456789" inputmode="numeric" required>
+        </div>
 
-      <div class="input-group">
-        <label class="input-label" for="kelas">Kelas</label>
-        <select id="kelas" required>
-          <option value="">Pilih kelas</option>
-          <option value="7A Sastra Inggris">7A Sastra Inggris</option>
-          <option value="7B Sastra Inggris">7B Sastra Inggris</option>
-          <option value="7C Sastra Inggris">7C Sastra Inggris</option>
-          <option value="7 Karyawan Sastra Inggris">7 Karyawan Sastra Inggris</option>
-          <option value="Guest">Guest</option>
-        </select>
+        <div class="input-group">
+          <label class="input-label" for="kelas">Kelas</label>
+          <select id="kelas" required>
+            <option value="">Pilih kelas</option>
+            <option value="7A Sastra Inggris">7A Sastra Inggris</option>
+            <option value="7B Sastra Inggris">7B Sastra Inggris</option>
+            <option value="7C Sastra Inggris">7C Sastra Inggris</option>
+            <option value="7 Karyawan Sastra Inggris">7 Karyawan Sastra Inggris</option>
+            <option value="Guest">Guest</option>
+          </select>
+        </div>
       </div>
 
       <div class="input-group">
         <label class="input-label" for="email">Email</label>
-        <input type="email" id="email" placeholder="Contoh: nama.mahasiswa@email.com" autocomplete="email" required>
+        <input type="email" id="email" placeholder="nama.mahasiswa@email.com" autocomplete="email" required>
       </div>
 
       <button id="start-btn" class="full-btn" type="button" onclick="startExam()">Mulai Ujian</button>
-      <p class="footer-credit">Facilitated by Prodi Sastra Inggris, in collaboration with Unit Pelayanan Bahasa, FISIB, Universitas Pakuan</p>
+      <p class="footer-credit">Prodi Sastra Inggris × Unit Pelayanan Bahasa, FISIB Universitas Pakuan</p>
     </section>
 
     <section id="exam-page" class="hidden">
@@ -775,6 +878,7 @@
         return;
       }
 
+      document.body.classList.remove("login-mode");
       document.getElementById("display-info").innerText = `${nama} | ${npm} | ${kelas}`;
       document.getElementById("login-page").classList.add("hidden");
       document.getElementById("exam-page").classList.remove("hidden");
@@ -1278,6 +1382,7 @@
     }
 
     function showSubmittedMessage() {
+      document.body.classList.remove("login-mode");
       document.body.innerHTML = `
         <header class="top-header">
           <h1>Exam Submitted Successfully</h1>
